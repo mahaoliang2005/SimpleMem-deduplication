@@ -1,0 +1,4 @@
+{"entry_a": "Alice likes drinking coffee in the morning.", "entry_b": "Alice enjoys drinking coffee in the morning.", "is_duplicate": true}
+{"entry_a": "Bob plays basketball every weekend.", "entry_b": "Bob hates playing basketball.", "is_duplicate": false}
+{"entry_a": "The meeting is scheduled for 3pm today.", "entry_b": "The meeting will take place at 3pm.", "is_duplicate": true}
+{"entry_a": "Charlie works at Google.", "entry_b": "Charlie works at Microsoft.", "is_duplicate": false}
