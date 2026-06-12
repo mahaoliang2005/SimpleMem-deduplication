@@ -1,8 +1,5 @@
 import time
-from itertools import combinations
 from typing import Any, Dict, Optional, Set, Tuple
-
-import numpy as np
 
 from eval_core.config import EvalConfig
 from eval_core.dataset_builder import DatasetBuilder
