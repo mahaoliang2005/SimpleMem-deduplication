@@ -1,8 +1,6 @@
 # tests/eval/experiments/qa_benchmark.py
 import time
 from typing import Any, List, Optional
-
-import numpy as np
 from unittest.mock import Mock
 
 from core.answer_generator import AnswerGenerator
@@ -13,7 +11,6 @@ from eval_core.metrics import bleu1_score, bootstrap_ci, f1_score
 from core.memory_builder import MemoryBuilder
 from eval_core.types import ExperimentResult
 from database.vector_store import VectorStore
-from models.memory_entry import MemoryEntry
 from utils.llm_client import LLMClient
 
 
