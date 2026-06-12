@@ -1,10 +1,9 @@
 import json
-import random
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from models.memory_entry import MemoryEntry, Dialogue
+from models.memory_entry import Dialogue
 
 
 @dataclass
