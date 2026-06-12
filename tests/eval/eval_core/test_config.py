@@ -1,5 +1,5 @@
 from pathlib import Path
-from core.config import EvalConfig
+from eval_core.config import EvalConfig
 
 
 def test_default_config_values():
