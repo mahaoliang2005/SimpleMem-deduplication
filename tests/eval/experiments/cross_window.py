@@ -1,15 +1,13 @@
 # tests/eval/experiments/cross_window.py
 import time
 from typing import Any, Optional
-
-import numpy as np
 from unittest.mock import Mock
 
 from eval_core.config import EvalConfig
 from core.memory_builder import MemoryBuilder
 from eval_core.types import ExperimentResult
 from database.vector_store import VectorStore
-from models.memory_entry import Dialogue, MemoryEntry
+from models.memory_entry import Dialogue
 from utils.llm_client import LLMClient
 
 
@@ -38,13 +36,6 @@ def run(config: EvalConfig, embedding_model: Optional[Any] = None) -> Experiment
     if embedding_model is None:
         from utils.embedding import EmbeddingModel
         embedding_model = EmbeddingModel(model_name=config.embedding_model_name)
-
-    # Ensure mock embedding model has dimension attribute for VectorStore
-    if not hasattr(embedding_model, 'dimension') or embedding_model.dimension is None:
-        embedding_model.dimension = 4
-    elif isinstance(embedding_model, Mock):
-        # Mock objects may have special attribute handling, force set it
-        object.__setattr__(embedding_model, 'dimension', 4)
 
     sessions = _generate_cross_window_sessions()
     total_pairs = 0
