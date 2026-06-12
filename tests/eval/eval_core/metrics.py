@@ -34,8 +34,8 @@ def entry_store_reduction(
 ) -> float:
     if not entries_before:
         return 0.0
-    before = len([e for e in entries_before if not e.model_extra or not e.model_extra.get("superseded_by")])
-    after = len([e for e in entries_after if not e.model_extra or not e.model_extra.get("superseded_by")])
+    before = len([e for e in entries_before if not e.superseded_by])
+    after = len([e for e in entries_after if not e.superseded_by])
     return (before - after) / before
 
 
@@ -48,12 +48,12 @@ def token_reduction(
     before_tokens = sum(
         len(e.lossless_restatement.split())
         for e in entries_before
-        if not e.model_extra or not e.model_extra.get("superseded_by")
+        if not e.superseded_by
     )
     after_tokens = sum(
         len(e.lossless_restatement.split())
         for e in entries_after
-        if not e.model_extra or not e.model_extra.get("superseded_by")
+        if not e.superseded_by
     )
     return (before_tokens - after_tokens) / before_tokens if before_tokens > 0 else 0.0
 
