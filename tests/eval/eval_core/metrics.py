@@ -72,6 +72,8 @@ def f1_score(pred: str, ref: str) -> float:
     overlap = sum((pred_counts & ref_counts).values())
     precision = overlap / len(pred_tokens)
     recall = overlap / len(ref_tokens)
+    if precision + recall == 0:
+        return 0.0
     return 2 * precision * recall / (precision + recall)
 
 
