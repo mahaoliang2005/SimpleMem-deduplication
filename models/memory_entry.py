@@ -70,6 +70,7 @@ class MemoryEntry(BaseModel):
                 "superseded_by": null
             }
         }
+        extra = "allow"
 
 
 class Dialogue(BaseModel):
