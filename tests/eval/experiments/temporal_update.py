@@ -2,10 +2,7 @@
 import time
 from typing import Any, Optional
 
-import numpy as np
-
 from eval_core.config import EvalConfig
-from eval_core.metrics import f1_score
 from eval_core.types import ExperimentResult
 from core.vector_dedup import deduplicate_entries
 from models.memory_entry import MemoryEntry
