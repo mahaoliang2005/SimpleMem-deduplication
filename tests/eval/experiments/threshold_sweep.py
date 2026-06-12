@@ -1,7 +1,6 @@
 import time
+from copy import deepcopy
 from typing import Any, Optional
-
-import numpy as np
 
 from eval_core.config import EvalConfig
 from eval_core.dataset_builder import DatasetBuilder
@@ -42,13 +41,14 @@ def run(config: EvalConfig, embedding_model: Optional[Any] = None) -> Experiment
             if b.superseded_by == a.entry_id or a.superseded_by == b.entry_id:
                 predicted_duplicates.add(key)
 
+        before_entries = [deepcopy(e) for e in all_entries]
         prf = pair_precision_recall_f1(true_duplicates, predicted_duplicates, all_pairs)
         rows.append({
             "threshold": threshold,
             "precision": prf["pair_precision"],
             "recall": prf["pair_recall"],
             "f1_score": prf["f1_score"],
-            "store_reduction": entry_store_reduction(all_entries, all_entries),
+            "store_reduction": entry_store_reduction(before_entries, all_entries),
         })
 
     return ExperimentResult(
