@@ -26,6 +26,7 @@ def _add_common_args(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--output-dir", type=Path, default=Path("./eval_results"))
     parser.add_argument("--threshold", type=float, default=0.85)
     parser.add_argument("--strategy", type=str, default="keep_longer")
+    parser.add_argument("--embedding-model", type=str, default=None)
 
 
 def main(argv=None) -> Any:
@@ -45,6 +46,7 @@ def main(argv=None) -> Any:
         threshold=args.threshold,
         strategy=args.strategy,
         output_dir=args.output_dir,
+        embedding_model_name=args.embedding_model,
     )
     runner = ExperimentRunner(config)
     reporter = Reporter()
