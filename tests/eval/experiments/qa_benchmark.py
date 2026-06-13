@@ -1,4 +1,5 @@
 # tests/eval/experiments/qa_benchmark.py
+import json
 import time
 from typing import Any, List, Optional
 from unittest.mock import Mock
@@ -16,8 +17,25 @@ from utils.llm_client import LLMClient
 
 def _mock_llm_client() -> LLMClient:
     client = Mock(spec=LLMClient)
-    client.chat_completion.return_value = '{"reasoning": "r", "answer": "Tesla"}'
-    client.extract_json.return_value = {"reasoning": "r", "answer": "Tesla"}
+
+    def _chat_completion(messages, **kwargs):
+        content = messages[-1].get("content", "")
+        if "memory entries" in content or "Dialogues" in content:
+            return json.dumps([
+                {
+                    "lossless_restatement": "User drives a Honda car.",
+                    "keywords": ["Honda"],
+                    "timestamp": None,
+                    "location": None,
+                    "persons": ["User"],
+                    "entities": ["Honda"],
+                    "topic": "car",
+                }
+            ])
+        return json.dumps({"reasoning": "r", "answer": "Tesla"})
+
+    client.chat_completion = _chat_completion
+    client.extract_json = lambda response: json.loads(response)
     return client
 
 
