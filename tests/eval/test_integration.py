@@ -1,9 +1,4 @@
-import pytest
-from eval_core.runner import ExperimentRunner
-
-
-def test_runner_runs_all_mvp_experiments(eval_config, mock_embedding_model):
-    runner = ExperimentRunner(eval_config, embedding_model=mock_embedding_model)
+def test_runner_runs_all_mvp_experiments(runner):
     for name in runner.list_experiments():
         result = runner.run(name)
         assert result.name == name
